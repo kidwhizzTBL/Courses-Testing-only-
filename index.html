@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Certification Portfolio - Aamir Khan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="header-title">Professional Certification Portfolio</h1>
+                    <p class="header-subtitle">Aamir Khan</p>
+                    <p class="header-role">Head of Enterprise and Data Architecture, Al Tayer Group</p>
+                    <div class="header-highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🏆</span>
+                            <span>World CIO 200 Award Winner - UAE Legend</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">📈</span>
+                            <span>25+ Years Technology Leadership (1997-2025)</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🎓</span>
+                            <span>96 Professional Certifications</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn--secondary" id="exportBtn">
+                        <span>📄</span> Export PDF
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalCerts">96</div>
+                        <div class="stat-label">Total Certifications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="recentCerts">37</div>
+                        <div class="stat-label">Recent (2024-2025)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="topCategory">AI & Business</div>
+                        <div class="stat-label">Top Category</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="activeFilters">0</div>
+                        <div class="stat-label">Active Filters</div>
+                    </div>
+                </div>
+
+                <!-- Career Highlights -->
+                <div class="career-highlights">
+                    <h3>Career Highlights</h3>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="highlight-number">19</div>
+                            <div class="highlight-text">AI & Business Certifications</div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-number">17</div>
+                            <div class="highlight-text">Cloud & Infrastructure</div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-number">15</div>
+                            <div class="highlight-text">AWS Certifications</div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-number">21</div>
+                            <div class="highlight-text">Categories Covered</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters and Search -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        class="form-control search-input" 
+                        id="searchInput" 
+                        placeholder="Search certifications by name, description, tags, or issuer..."
+                    >
+                </div>
+                
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label class="form-label">Sort by:</label>
+                        <select class="form-control" id="sortSelect">
+                            <option value="date-newest">Date (Newest First)</option>
+                            <option value="date-oldest">Date (Oldest First)</option>
+                            <option value="name-az">Name (A-Z)</option>
+                            <option value="name-za">Name (Z-A)</option>
+                            <option value="issuer">Issuer</option>
+                            <option value="category">Category</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="form-label">Category:</label>
+                        <select class="form-control" id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="form-label">Issuer:</label>
+                        <select class="form-control" id="issuerFilter">
+                            <option value="">All Issuers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="form-label">Year:</label>
+                        <select class="form-control" id="yearFilter">
+                            <option value="">All Years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="btn btn--secondary" id="clearFiltersBtn">Clear All Filters</button>
+                        <div class="results-count">
+                            <span id="resultsCount">96</span> certifications found
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Grid -->
+        <main class="main-content">
+            <div class="container">
+                <div class="certifications-grid" id="certificationsGrid">
+                    <!-- Certification cards will be populated here -->
+                </div>
+                
+                <div class="no-results hidden" id="noResults">
+                    <div class="no-results-content">
+                        <h3>No certifications found</h3>
+                        <p>Try adjusting your search criteria or clearing filters</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Certification Detail Modal -->
+        <div class="modal hidden" id="certificationModal">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modalTitle">Certification Details</h2>
+                    <button class="modal-close" id="modalClose">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Modal content will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

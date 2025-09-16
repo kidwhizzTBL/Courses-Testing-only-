@@ -1,0 +1,478 @@
+[
+  {
+    "name": "Accelerating SAP Project Delivery Using SAP Joule for Consultants",
+    "issuer": "SAP",
+    "date": "Aug 2025",
+    "tags": [
+      "SAP",
+      "AI",
+      "Joule",
+      "Project Management",
+      "Consulting",
+      "Automation"
+    ],
+    "description": "SAP Joule for Consultants certification focusing on accelerating project delivery using AI-powered assistance",
+    "category": "AI & Automation"
+  },
+  {
+    "name": "AI Applications in Marketing and Finance",
+    "issuer": "University of Pennsylvania",
+    "date": "May 2025",
+    "credential_id": "U5W2VHEXO7D9",
+    "tags": [
+      "AI",
+      "Marketing",
+      "Finance",
+      "Business Applications",
+      "Strategy"
+    ],
+    "description": "Applications of artificial intelligence in marketing and finance domains",
+    "category": "AI & Business"
+  },
+  {
+    "name": "AI Applications in People Management",
+    "issuer": "University of Pennsylvania",
+    "date": "May 2025",
+    "credential_id": "XL3YTVWFILN8",
+    "tags": [
+      "AI",
+      "HR",
+      "People Management",
+      "Human Resources",
+      "Business Applications"
+    ],
+    "description": "AI applications in human resources and people management processes",
+    "category": "AI & Business"
+  },
+  {
+    "name": "AI For Business Specialization",
+    "issuer": "University of Pennsylvania",
+    "date": "May 2025",
+    "credential_id": "Y260ZCLCA71Z",
+    "tags": [
+      "AI",
+      "Business Strategy",
+      "Deep Learning",
+      "Machine Learning",
+      "Big Data",
+      "Blockchain",
+      "Enterprise"
+    ],
+    "description": "Comprehensive specialization covering rule-based systems, AI algorithms, blockchain in HR, Deep Learning, Machine Learning, and Big Data applications for business innovation",
+    "category": "AI & Business"
+  },
+  {
+    "name": "AI Fundamentals for Non-Data Scientists",
+    "issuer": "University of Pennsylvania",
+    "date": "May 2025",
+    "credential_id": "QMD9H2MCKAUQ",
+    "tags": [
+      "AI",
+      "Fundamentals",
+      "Business",
+      "Non-Technical",
+      "Strategy"
+    ],
+    "description": "AI fundamentals designed for non-data scientists and business professionals",
+    "category": "AI & Business"
+  },
+  {
+    "name": "Fundamentals of Machine Learning and Artificial Intelligence",
+    "issuer": "Amazon Web Services (AWS)",
+    "date": "May 2025",
+    "tags": [
+      "AWS",
+      "Machine Learning",
+      "AI",
+      "Cloud",
+      "Data Science"
+    ],
+    "description": "Foundational knowledge of machine learning and artificial intelligence on AWS platform",
+    "category": "Cloud & AI"
+  },
+  {
+    "name": "Get Started as an SAP Enterprise Architect",
+    "issuer": "SAP",
+    "date": "May 2025",
+    "tags": [
+      "SAP",
+      "Enterprise Architecture",
+      "Solution Architecture",
+      "Systems Design"
+    ],
+    "description": "Introduction to SAP enterprise architecture principles, practices, and methodologies",
+    "category": "Enterprise Architecture"
+  },
+  {
+    "name": "Introducing SAP Cloud ALM",
+    "issuer": "SAP",
+    "date": "May 2025",
+    "tags": [
+      "SAP",
+      "Cloud",
+      "Application Lifecycle Management",
+      "DevOps",
+      "ALM"
+    ],
+    "description": "Introduction to SAP Cloud Application Lifecycle Management tools and processes",
+    "category": "SAP & ERP"
+  },
+  {
+    "name": "Applying the RISE with SAP Methodology",
+    "issuer": "SAP",
+    "date": "Mar 2025",
+    "tags": [
+      "SAP",
+      "RISE",
+      "Methodology",
+      "Project Management",
+      "Digital Transformation",
+      "Implementation"
+    ],
+    "description": "Understanding SAP RISE Methodology phases, SAP Activate tools, and customer success implementation strategies",
+    "category": "SAP & ERP"
+  },
+  {
+    "name": "Discovering SAP Ariba Supplier Management",
+    "issuer": "SAP",
+    "date": "Mar 2025",
+    "tags": [
+      "SAP",
+      "Ariba",
+      "Supplier Management",
+      "Procurement",
+      "Supply Chain"
+    ],
+    "description": "Features, benefits, and processes of SAP Ariba Supplier Management portfolio for procurement excellence",
+    "category": "SAP & ERP"
+  },
+  {
+    "name": "Exploring the SAP Enterprise Architecture Framework Foundation",
+    "issuer": "SAP",
+    "date": "Mar 2025",
+    "tags": [
+      "SAP",
+      "Enterprise Architecture",
+      "TOGAF",
+      "Framework",
+      "Architecture Governance"
+    ],
+    "description": "SAP Enterprise Architecture Framework domains, artifacts, and integration with TOGAF methodology",
+    "category": "Enterprise Architecture"
+  },
+  {
+    "name": "Microsoft UX Design Professional Certificate",
+    "issuer": "Microsoft",
+    "date": "Feb 2025",
+    "tags": [
+      "UX Design",
+      "User Experience",
+      "Design",
+      "Microsoft",
+      "Figma",
+      "Prototyping",
+      "User Research"
+    ],
+    "description": "Complete UX design process from user research and wireframes to high-fidelity prototypes, including collaboration and accessibility",
+    "category": "Design & UX"
+  },
+  {
+    "name": "ChatGPT + Excel: Master Data, Make Decisions, Tell Stories",
+    "issuer": "Vanderbilt University",
+    "date": "Jan 2025",
+    "credential_id": "5ZWK2JA10BN4",
+    "tags": [
+      "ChatGPT",
+      "Excel",
+      "Data Analysis",
+      "AI",
+      "Business Intelligence",
+      "Storytelling"
+    ],
+    "description": "Data exploration, automation, and compelling narrative creation using ChatGPT and Excel integration",
+    "category": "AI & Business"
+  },
+  {
+    "name": "SAP Analytics Cloud",
+    "issuer": "SAP",
+    "date": "Jan 2025",
+    "tags": [
+      "SAP",
+      "Analytics",
+      "Cloud",
+      "Business Intelligence",
+      "Reporting",
+      "Data Visualization"
+    ],
+    "description": "Comprehensive understanding of SAP Analytics Cloud for business intelligence, planning, and predictive analytics",
+    "category": "SAP & ERP"
+  },
+  {
+    "name": "Blockchain Technologies",
+    "issuer": "INSEAD Executive Education",
+    "date": "Sep 2024",
+    "credential_id": "P39VEPXHI89E",
+    "tags": [
+      "Blockchain",
+      "Cryptocurrency",
+      "Distributed Ledger",
+      "Executive Education",
+      "Fintech"
+    ],
+    "description": "Executive-level understanding of blockchain technologies, applications, and business implications",
+    "category": "Emerging Technologies"
+  },
+  {
+    "name": "Certified in Cybersecurity (CC)",
+    "issuer": "ISC2",
+    "date": "Apr 2024",
+    "expiry": "Apr 2027",
+    "credential_id": "1022469",
+    "tags": [
+      "Cybersecurity",
+      "Security Management",
+      "Risk Management",
+      "Compliance",
+      "Information Security"
+    ],
+    "description": "Foundation-level cybersecurity certification covering security principles, practices, and risk management",
+    "category": "Security & Compliance"
+  },
+  {
+    "name": "World CIO 200 Award - UAE Legend",
+    "issuer": "Global CIO Forum",
+    "date": "Jun 2024",
+    "credential_id": "106066483",
+    "tags": [
+      "Leadership",
+      "CIO",
+      "Digital Transformation",
+      "Executive",
+      "Award",
+      "UAE",
+      "Technology Leadership"
+    ],
+    "description": "Recognition as a transformative technology leader in UAE, celebrating achievements in driving organizational excellence",
+    "category": "Leadership & Awards"
+  },
+  {
+    "name": "AWS Knowledge: Serverless",
+    "issuer": "Amazon Web Services (AWS)",
+    "date": "Aug 2024",
+    "tags": [
+      "AWS",
+      "Serverless",
+      "Lambda",
+      "API Gateway",
+      "Cloud Architecture",
+      "Microservices"
+    ],
+    "description": "Technical skills and knowledge of AWS serverless concepts with focus on Lambda functions and API Gateway",
+    "category": "Cloud & Infrastructure"
+  },
+  {
+    "name": "AWS Partner: Generative AI Sales 2024 - Specialized",
+    "issuer": "Amazon Web Services (AWS)",
+    "date": "Aug 2024",
+    "tags": [
+      "AWS",
+      "Generative AI",
+      "Sales",
+      "Business Development",
+      "AI Strategy",
+      "Customer Success"
+    ],
+    "description": "Supporting customers through generative AI adoption journey, use cases evaluation, and business transformation on AWS",
+    "category": "AI & Business"
+  },
+  {
+    "name": "AWS Partner: Modernizing SAP",
+    "issuer": "Amazon Web Services (AWS)",
+    "date": "Aug 2024",
+    "tags": [
+      "AWS",
+      "SAP",
+      "Modernization",
+      "Cloud Migration",
+      "Enterprise Systems",
+      "Digital Transformation"
+    ],
+    "description": "Functional knowledge of modernizing SAP workloads on AWS platform including migration strategies and best practices",
+    "category": "Cloud & Infrastructure"
+  },
+  {
+    "name": "Discover Retail Functions and Business Processes in SAP S/4HANA Retail",
+    "issuer": "SAP",
+    "date": "Aug 2024",
+    "tags": [
+      "SAP",
+      "S/4HANA",
+      "Retail",
+      "Merchandise Management",
+      "Business Processes",
+      "Industry Solutions"
+    ],
+    "description": "SAP S/4HANA Retail capabilities, features, and retail business processes for Merchandise Management and industry solutions",
+    "category": "SAP & ERP"
+  },
+  {
+    "name": "Azure AI Cognitive Search Solution",
+    "issuer": "Microsoft",
+    "date": "Jul 2024",
+    "tags": [
+      "Azure",
+      "AI",
+      "Cognitive Search",
+      "Microsoft",
+      "Search Solutions",
+      "Knowledge Mining"
+    ],
+    "description": "Creating Azure AI Search solutions, developing search applications, and implementing knowledge mining scenarios",
+    "category": "Cloud & AI"
+  },
+  {
+    "name": "Generative AI Essentials",
+    "issuer": "IBM",
+    "date": "Sep 2024",
+    "tags": [
+      "IBM",
+      "Generative AI",
+      "AI Fundamentals",
+      "Business Applications"
+    ],
+    "description": "Essential concepts, applications, and business implications of generative artificial intelligence",
+    "category": "AI & Business"
+  },
+  {
+    "name": "Generative AI: Prompt Engineering",
+    "issuer": "IBM",
+    "date": "Sep 2024",
+    "credential_id": "CWBMOJKFMXRM",
+    "tags": [
+      "IBM",
+      "Generative AI",
+      "Prompt Engineering",
+      "AI",
+      "Natural Language Processing"
+    ],
+    "description": "Advanced prompt engineering techniques for optimizing generative AI systems and applications",
+    "category": "AI & Business"
+  },
+  {
+    "name": "IBM Product Management Essentials",
+    "issuer": "IBM",
+    "date": "Sep 2024",
+    "tags": [
+      "IBM",
+      "Product Management",
+      "Strategy",
+      "Business",
+      "Innovation",
+      "Market Analysis"
+    ],
+    "description": "Essential skills for developing and delivering market-relevant products, driving innovation, and maintaining competitive advantage",
+    "category": "Business & Strategy"
+  },
+  {
+    "name": "Google Generative AI Fundamentals",
+    "issuer": "Google",
+    "date": "Jun 2023",
+    "tags": [
+      "Google",
+      "Generative AI",
+      "Machine Learning",
+      "AI Fundamentals",
+      "Google Cloud"
+    ],
+    "description": "Fundamentals of generative artificial intelligence including models, applications, and ethical considerations",
+    "category": "AI & Business"
+  },
+  {
+    "name": "Introduction to Large Language Models",
+    "issuer": "Google",
+    "date": "Jun 2023",
+    "tags": [
+      "Google",
+      "LLM",
+      "Large Language Models",
+      "AI",
+      "NLP",
+      "Machine Learning"
+    ],
+    "description": "Introduction to large language models, their architecture, capabilities, and practical applications",
+    "category": "AI & Business"
+  },
+  {
+    "name": "Transformer Models and BERT Model",
+    "issuer": "Google",
+    "date": "Jun 2023",
+    "tags": [
+      "Google",
+      "Transformers",
+      "BERT",
+      "NLP",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "description": "Understanding transformer architectures, BERT model implementation, and natural language processing applications",
+    "category": "AI & Business"
+  },
+  {
+    "name": "AWS Well-Architected Proficient",
+    "issuer": "Amazon Web Services (AWS)",
+    "date": "Feb 2023",
+    "credential_id": "108_3_807493_1675741405",
+    "tags": [
+      "AWS",
+      "Well-Architected",
+      "Cloud Architecture",
+      "Best Practices",
+      "Framework"
+    ],
+    "description": "AWS Well-Architected Framework principles for building secure, high-performing, resilient, and efficient infrastructure",
+    "category": "Cloud & Infrastructure"
+  },
+  {
+    "name": "Enterprise Design Thinking Practitioner",
+    "issuer": "IBM",
+    "date": "Aug 2021",
+    "tags": [
+      "IBM",
+      "Design Thinking",
+      "Innovation",
+      "User Experience",
+      "Business Strategy"
+    ],
+    "description": "Enterprise-level design thinking methodology for innovation, problem-solving, and user-centered solution development",
+    "category": "Design & UX"
+  },
+  {
+    "name": "Microsoft Certified: Azure Fundamentals",
+    "issuer": "Microsoft",
+    "date": "Mar 2021",
+    "tags": [
+      "Microsoft",
+      "Azure",
+      "Cloud",
+      "Fundamentals",
+      "Cloud Computing"
+    ],
+    "description": "Foundational knowledge of Microsoft Azure cloud services, pricing, and support models",
+    "category": "Cloud & Infrastructure"
+  },
+  {
+    "name": "RHCE Red Hat Certified Engineer",
+    "issuer": "Red Hat",
+    "date": "2004",
+    "credential_id": "803004985510751",
+    "tags": [
+      "Red Hat",
+      "Linux",
+      "System Administration",
+      "Enterprise Linux",
+      "Infrastructure"
+    ],
+    "description": "Advanced Linux system administration and enterprise Red Hat Linux environment management",
+    "category": "Infrastructure & Systems"
+  }
+]
