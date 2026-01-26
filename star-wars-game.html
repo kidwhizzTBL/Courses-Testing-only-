@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wars - Attack on the Death Star</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            border: 3px solid #FFE81F;
+            box-shadow: 0 0 20px #FFE81F, inset 0 0 50px rgba(255, 232, 31, 0.1);
+        }
+
+        #gameCanvas {
+            display: block;
+            background: #000;
+        }
+
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            color: #FFE81F;
+            font-size: 18px;
+            text-shadow: 0 0 10px #FFE81F;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 20;
+        }
+
+        #gameOverScreen {
+            display: none;
+        }
+
+        .title {
+            font-size: 48px;
+            color: #FFE81F;
+            text-shadow: 0 0 20px #FFE81F, 0 0 40px #FFE81F;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #4BD5EE;
+            text-shadow: 0 0 10px #4BD5EE;
+            margin-bottom: 40px;
+        }
+
+        .instructions {
+            color: #888;
+            font-size: 14px;
+            text-align: center;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background: transparent;
+            border: 2px solid #FFE81F;
+            color: #FFE81F;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #FFE81F;
+            color: #000;
+            box-shadow: 0 0 20px #FFE81F;
+        }
+
+        .score-display {
+            font-size: 36px;
+            color: #FFE81F;
+            margin-bottom: 20px;
+        }
+
+        .crawl-text {
+            max-width: 400px;
+            text-align: center;
+            color: #4BD5EE;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div id="ui">
+            <div id="score">SCORE: 0</div>
+            <div id="wave">WAVE: 1</div>
+            <div id="lives">SHIELDS: ███</div>
+        </div>
+
+        <div id="startScreen">
+            <div class="title">STAR WARS</div>
+            <div class="subtitle">Attack on the Death Star</div>
+            <div class="crawl-text">
+                The Rebel Alliance has launched a desperate attack against the Empire's
+                ultimate weapon - the DEATH STAR. As a skilled X-wing pilot, you must
+                destroy incoming TIE fighters and survive the assault!
+            </div>
+            <div class="instructions">
+                [ARROW KEYS or WASD] Move your X-wing<br>
+                [SPACE] Fire lasers<br>
+                [P] Pause game
+            </div>
+            <button class="btn" id="startBtn">START MISSION</button>
+        </div>
+
+        <div id="gameOverScreen">
+            <div class="title">MISSION FAILED</div>
+            <div class="score-display" id="finalScore">SCORE: 0</div>
+            <div class="subtitle" id="waveReached">Wave Reached: 1</div>
+            <button class="btn" id="restartBtn">TRY AGAIN</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const startScreen = document.getElementById('startScreen');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const scoreDisplay = document.getElementById('score');
+        const waveDisplay = document.getElementById('wave');
+        const livesDisplay = document.getElementById('lives');
+        const finalScoreDisplay = document.getElementById('finalScore');
+        const waveReachedDisplay = document.getElementById('waveReached');
+
+        // Game state
+        let gameRunning = false;
+        let gamePaused = false;
+        let score = 0;
+        let wave = 1;
+        let lives = 3;
+        let lastTime = 0;
+
+        // Player (X-wing)
+        const player = {
+            x: 400,
+            y: 500,
+            width: 50,
+            height: 40,
+            speed: 6,
+            lasers: [],
+            laserCooldown: 0,
+            laserRate: 150 // ms between shots
+        };
+
+        // Enemies
+        let enemies = [];
+        let enemyLasers = [];
+        let particles = [];
+        let stars = [];
+
+        // Death Star
+        const deathStar = {
+            x: 400,
+            y: -100,
+            radius: 80,
+            visible: false
+        };
+
+        // Input handling
+        const keys = {};
+
+        document.addEventListener('keydown', (e) => {
+            keys[e.key.toLowerCase()] = true;
+            if (e.key === ' ') e.preventDefault();
+            if (e.key.toLowerCase() === 'p' && gameRunning) {
+                gamePaused = !gamePaused;
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+        });
+
+        // Initialize stars
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        // Draw functions
+        function drawStars() {
+            ctx.fillStyle = '#FFF';
+            stars.forEach(star => {
+                ctx.globalAlpha = Math.random() * 0.5 + 0.5;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        function updateStars() {
+            stars.forEach(star => {
+                star.y += star.speed;
+                if (star.y > canvas.height) {
+                    star.y = 0;
+                    star.x = Math.random() * canvas.width;
+                }
+            });
+        }
+
+        function drawXWing(x, y, width, height) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Main body
+            ctx.fillStyle = '#CCC';
+            ctx.beginPath();
+            ctx.moveTo(0, -height/2);
+            ctx.lineTo(width/6, height/2);
+            ctx.lineTo(-width/6, height/2);
+            ctx.closePath();
+            ctx.fill();
+
+            // Wings
+            ctx.fillStyle = '#AAA';
+            // Left wing
+            ctx.beginPath();
+            ctx.moveTo(-width/6, 0);
+            ctx.lineTo(-width/2, height/3);
+            ctx.lineTo(-width/2, height/2);
+            ctx.lineTo(-width/6, height/3);
+            ctx.closePath();
+            ctx.fill();
+
+            // Right wing
+            ctx.beginPath();
+            ctx.moveTo(width/6, 0);
+            ctx.lineTo(width/2, height/3);
+            ctx.lineTo(width/2, height/2);
+            ctx.lineTo(width/6, height/3);
+            ctx.closePath();
+            ctx.fill();
+
+            // Engine glow
+            ctx.fillStyle = '#F80';
+            ctx.beginPath();
+            ctx.ellipse(-width/4, height/2 + 5, 4, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(width/4, height/2 + 5, 4, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cockpit
+            ctx.fillStyle = '#4BD5EE';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 6, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawTIEFighter(x, y, size) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Central cockpit
+            ctx.fillStyle = '#555';
+            ctx.beginPath();
+            ctx.arc(0, 0, size/3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#888';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, size/3, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Window
+            ctx.fillStyle = '#4BD5EE';
+            ctx.globalAlpha = 0.7;
+            ctx.beginPath();
+            ctx.arc(0, 0, size/5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            // Wings
+            ctx.fillStyle = '#333';
+            ctx.strokeStyle = '#666';
+            ctx.lineWidth = 1;
+
+            // Left wing
+            ctx.beginPath();
+            ctx.moveTo(-size/3, 0);
+            ctx.lineTo(-size/2, -size/2);
+            ctx.lineTo(-size/2, size/2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Right wing
+            ctx.beginPath();
+            ctx.moveTo(size/3, 0);
+            ctx.lineTo(size/2, -size/2);
+            ctx.lineTo(size/2, size/2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Wing details
+            ctx.strokeStyle = '#555';
+            for (let i = -2; i <= 2; i++) {
+                ctx.beginPath();
+                ctx.moveTo(-size/2, i * size/6);
+                ctx.lineTo(-size/3, i * size/12);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(size/2, i * size/6);
+                ctx.lineTo(size/3, i * size/12);
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function drawDeathStar() {
+            if (!deathStar.visible) return;
+
+            ctx.save();
+            ctx.translate(deathStar.x, deathStar.y);
+
+            // Main sphere
+            const gradient = ctx.createRadialGradient(-20, -20, 0, 0, 0, deathStar.radius);
+            gradient.addColorStop(0, '#666');
+            gradient.addColorStop(0.5, '#444');
+            gradient.addColorStop(1, '#222');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(0, 0, deathStar.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Superlaser dish
+            ctx.fillStyle = '#333';
+            ctx.beginPath();
+            ctx.arc(20, -10, deathStar.radius/3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1a1a1a';
+            ctx.beginPath();
+            ctx.arc(20, -10, deathStar.radius/4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Equator trench
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, deathStar.radius, deathStar.radius/6, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Surface details
+            ctx.fillStyle = '#555';
+            for (let i = 0; i < 20; i++) {
+                const angle = (i / 20) * Math.PI * 2;
+                const r = deathStar.radius * 0.7;
+                const px = Math.cos(angle) * r;
+                const py = Math.sin(angle) * r * 0.3;
+                ctx.fillRect(px - 2, py - 2, 4, 4);
+            }
+
+            ctx.restore();
+        }
+
+        function drawLaser(x, y, isEnemy = false) {
+            ctx.fillStyle = isEnemy ? '#0F0' : '#F00';
+            ctx.shadowColor = isEnemy ? '#0F0' : '#F00';
+            ctx.shadowBlur = 10;
+            ctx.fillRect(x - 2, y - 10, 4, 20);
+            ctx.shadowBlur = 0;
+        }
+
+        function drawParticles() {
+            particles.forEach((p, i) => {
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.life;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        function createExplosion(x, y, color = '#FF0') {
+            for (let i = 0; i < 20; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10,
+                    size: Math.random() * 5 + 2,
+                    color: color,
+                    life: 1
+                });
+            }
+        }
+
+        function updateParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.02;
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+        }
+
+        // Game logic
+        function spawnEnemy() {
+            const size = 40 + Math.random() * 20;
+            enemies.push({
+                x: Math.random() * (canvas.width - 100) + 50,
+                y: -50,
+                size: size,
+                speed: 1 + wave * 0.3 + Math.random(),
+                health: 1,
+                shootTimer: Math.random() * 2000,
+                shootRate: 2000 - wave * 100
+            });
+        }
+
+        function spawnWave() {
+            const enemyCount = 3 + wave * 2;
+            for (let i = 0; i < enemyCount; i++) {
+                setTimeout(() => spawnEnemy(), i * 500);
+            }
+
+            // Show Death Star on higher waves
+            if (wave >= 3) {
+                deathStar.visible = true;
+                deathStar.y = -50;
+            }
+        }
+
+        function updatePlayer(deltaTime) {
+            // Movement
+            if ((keys['arrowleft'] || keys['a']) && player.x > player.width/2) {
+                player.x -= player.speed;
+            }
+            if ((keys['arrowright'] || keys['d']) && player.x < canvas.width - player.width/2) {
+                player.x += player.speed;
+            }
+            if ((keys['arrowup'] || keys['w']) && player.y > player.height/2 + 50) {
+                player.y -= player.speed;
+            }
+            if ((keys['arrowdown'] || keys['s']) && player.y < canvas.height - player.height/2) {
+                player.y += player.speed;
+            }
+
+            // Shooting
+            player.laserCooldown -= deltaTime;
+            if (keys[' '] && player.laserCooldown <= 0) {
+                player.lasers.push({ x: player.x - 15, y: player.y - player.height/2 });
+                player.lasers.push({ x: player.x + 15, y: player.y - player.height/2 });
+                player.laserCooldown = player.laserRate;
+            }
+
+            // Update lasers
+            for (let i = player.lasers.length - 1; i >= 0; i--) {
+                player.lasers[i].y -= 10;
+                if (player.lasers[i].y < 0) {
+                    player.lasers.splice(i, 1);
+                }
+            }
+        }
+
+        function updateEnemies(deltaTime) {
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const enemy = enemies[i];
+                enemy.y += enemy.speed;
+
+                // Slight horizontal movement
+                enemy.x += Math.sin(enemy.y / 50) * 1;
+
+                // Enemy shooting
+                enemy.shootTimer -= deltaTime;
+                if (enemy.shootTimer <= 0 && enemy.y > 50 && enemy.y < canvas.height - 100) {
+                    enemyLasers.push({ x: enemy.x, y: enemy.y + enemy.size/2 });
+                    enemy.shootTimer = enemy.shootRate + Math.random() * 500;
+                }
+
+                // Remove if off screen
+                if (enemy.y > canvas.height + 50) {
+                    enemies.splice(i, 1);
+                }
+            }
+
+            // Update enemy lasers
+            for (let i = enemyLasers.length - 1; i >= 0; i--) {
+                enemyLasers[i].y += 7;
+                if (enemyLasers[i].y > canvas.height) {
+                    enemyLasers.splice(i, 1);
+                }
+            }
+
+            // Update Death Star
+            if (deathStar.visible && deathStar.y < 100) {
+                deathStar.y += 0.2;
+            }
+        }
+
+        function checkCollisions() {
+            // Player lasers vs enemies
+            for (let i = player.lasers.length - 1; i >= 0; i--) {
+                const laser = player.lasers[i];
+                for (let j = enemies.length - 1; j >= 0; j--) {
+                    const enemy = enemies[j];
+                    const dx = laser.x - enemy.x;
+                    const dy = laser.y - enemy.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+
+                    if (dist < enemy.size/2) {
+                        player.lasers.splice(i, 1);
+                        enemy.health--;
+
+                        if (enemy.health <= 0) {
+                            createExplosion(enemy.x, enemy.y, '#F80');
+                            enemies.splice(j, 1);
+                            score += 100 * wave;
+                            updateUI();
+                        }
+                        break;
+                    }
+                }
+            }
+
+            // Enemy lasers vs player
+            for (let i = enemyLasers.length - 1; i >= 0; i--) {
+                const laser = enemyLasers[i];
+                const dx = laser.x - player.x;
+                const dy = laser.y - player.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+
+                if (dist < player.width/2) {
+                    enemyLasers.splice(i, 1);
+                    lives--;
+                    createExplosion(player.x, player.y, '#4BD5EE');
+                    updateUI();
+
+                    if (lives <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+
+            // Enemies vs player
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const enemy = enemies[i];
+                const dx = enemy.x - player.x;
+                const dy = enemy.y - player.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+
+                if (dist < enemy.size/2 + player.width/2) {
+                    createExplosion(enemy.x, enemy.y, '#F80');
+                    enemies.splice(i, 1);
+                    lives--;
+                    updateUI();
+
+                    if (lives <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+        }
+
+        function updateUI() {
+            scoreDisplay.textContent = `SCORE: ${score}`;
+            waveDisplay.textContent = `WAVE: ${wave}`;
+
+            let shields = '';
+            for (let i = 0; i < 3; i++) {
+                shields += i < lives ? '█' : '░';
+            }
+            livesDisplay.textContent = `SHIELDS: ${shields}`;
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            finalScoreDisplay.textContent = `SCORE: ${score}`;
+            waveReachedDisplay.textContent = `Wave Reached: ${wave}`;
+            gameOverScreen.style.display = 'flex';
+        }
+
+        function gameLoop(timestamp) {
+            if (!gameRunning) return;
+
+            const deltaTime = timestamp - lastTime;
+            lastTime = timestamp;
+
+            if (!gamePaused) {
+                // Clear canvas
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Update
+                updateStars();
+                updatePlayer(deltaTime);
+                updateEnemies(deltaTime);
+                updateParticles();
+                checkCollisions();
+
+                // Check for wave completion
+                if (enemies.length === 0 && gameRunning) {
+                    wave++;
+                    updateUI();
+                    setTimeout(() => {
+                        if (gameRunning) spawnWave();
+                    }, 1500);
+                }
+
+                // Draw
+                drawStars();
+                drawDeathStar();
+
+                // Draw player lasers
+                player.lasers.forEach(laser => drawLaser(laser.x, laser.y, false));
+
+                // Draw enemy lasers
+                enemyLasers.forEach(laser => drawLaser(laser.x, laser.y, true));
+
+                // Draw enemies
+                enemies.forEach(enemy => drawTIEFighter(enemy.x, enemy.y, enemy.size));
+
+                // Draw player
+                drawXWing(player.x, player.y, player.width, player.height);
+
+                // Draw particles
+                drawParticles();
+
+                // Paused text
+            } else {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#FFE81F';
+                ctx.font = '48px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText('PAUSED', canvas.width/2, canvas.height/2);
+                ctx.font = '20px Courier New';
+                ctx.fillText('Press P to resume', canvas.width/2, canvas.height/2 + 40);
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        function startGame() {
+            // Reset game state
+            score = 0;
+            wave = 1;
+            lives = 3;
+            player.x = 400;
+            player.y = 500;
+            player.lasers = [];
+            enemies = [];
+            enemyLasers = [];
+            particles = [];
+            deathStar.visible = false;
+            deathStar.y = -100;
+            gamePaused = false;
+
+            initStars();
+            updateUI();
+
+            startScreen.style.display = 'none';
+            gameOverScreen.style.display = 'none';
+
+            gameRunning = true;
+            lastTime = performance.now();
+
+            spawnWave();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+        restartBtn.addEventListener('click', startGame);
+
+        // Initialize stars for background animation
+        initStars();
+
+        // Animate stars on start screen
+        function animateStartScreen() {
+            if (gameRunning) return;
+
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            updateStars();
+            drawStars();
+
+            requestAnimationFrame(animateStartScreen);
+        }
+        animateStartScreen();
+    </script>
+</body>
+</html>
