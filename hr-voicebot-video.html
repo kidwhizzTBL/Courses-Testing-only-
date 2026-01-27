@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR VoiceBot - AI-Powered HR Assistant</title>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        @keyframes soundWave {
+            0%, 100% { height: 8px; }
+            50% { height: 32px; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes drawLine {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+            to { opacity: 1; transform: rotate(0) scale(1); }
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a1a;
+            color: #ffffff;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .video-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Slide Base */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding: 40px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            z-index: 100;
+            background: rgba(15, 15, 35, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .controls button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .controls button:hover {
+            background: rgba(99, 102, 241, 0.4);
+            border-color: rgba(99, 102, 241, 0.6);
+        }
+
+        .controls .slide-counter {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #06b6d4, #8b5cf6);
+            transition: width 0.5s ease;
+            z-index: 100;
+        }
+
+        /* ========== SLIDE 1: Title ========== */
+        .slide-1 {
+            background: radial-gradient(ellipse at 30% 50%, #1a1a3e 0%, #0a0a1a 70%);
+        }
+
+        .slide-1::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .slide-1::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .title-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 50px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            font-size: 14px;
+            color: #a5b4fc;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .title-main {
+            font-size: clamp(48px, 7vw, 96px);
+            font-weight: 800;
+            line-height: 1.05;
+            text-align: center;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #06b6d4 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        .title-sub {
+            font-size: clamp(18px, 2.5vw, 28px);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* ========== SLIDE 2: Problem Statement ========== */
+        .slide-2 {
+            background: radial-gradient(ellipse at 70% 30%, #1a0a2e 0%, #0a0a1a 70%);
+        }
+
+        .section-label {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f472b6;
+            margin-bottom: 16px;
+        }
+
+        .slide-heading {
+            font-size: clamp(32px, 4.5vw, 56px);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            line-height: 1.2;
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .pain-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(244, 114, 182, 0.3);
+        }
+
+        .pain-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .pain-stat {
+            font-size: 36px;
+            font-weight: 800;
+            color: #f472b6;
+            margin-bottom: 8px;
+        }
+
+        .pain-text {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+        }
+
+        /* ========== SLIDE 3: Solution Intro ========== */
+        .slide-3 {
+            background: radial-gradient(ellipse at 50% 50%, #0a1628 0%, #0a0a1a 70%);
+        }
+
+        .bot-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 32px;
+            position: relative;
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .bot-avatar::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(99, 102, 241, 0.4);
+            animation: ripple 2s ease-out infinite;
+        }
+
+        .solution-title {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .solution-desc {
+            font-size: clamp(16px, 2vw, 22px);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            max-width: 650px;
+            line-height: 1.6;
+        }
+
+        /* ========== SLIDE 4: Features ========== */
+        .slide-4 {
+            background: radial-gradient(ellipse at 20% 80%, #0a1628 0%, #0a0a1a 70%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .feature-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+        }
+
+        /* ========== SLIDE 5: How It Works ========== */
+        .slide-5 {
+            background: radial-gradient(ellipse at 80% 20%, #1a1a3e 0%, #0a0a1a 70%);
+        }
+
+        .workflow {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            max-width: 1000px;
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .workflow-step {
+            flex: 1;
+            min-width: 180px;
+            max-width: 220px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+        }
+
+        .step-arrow {
+            font-size: 24px;
+            color: rgba(99, 102, 241, 0.5);
+            align-self: center;
+            margin-top: -20px;
+        }
+
+        /* ========== SLIDE 6: Demo Conversation ========== */
+        .slide-6 {
+            background: radial-gradient(ellipse at 50% 50%, #0a1628 0%, #0a0a1a 70%);
+        }
+
+        .chat-window {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            background: rgba(99, 102, 241, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            color: #34d399;
+        }
+
+        .chat-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 320px;
+        }
+
+        .chat-msg {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .chat-msg.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.4s ease;
+        }
+
+        .chat-msg.bot {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-msg.user {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .voice-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            justify-content: center;
+            padding: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .voice-bar {
+            width: 4px;
+            height: 8px;
+            background: #6366f1;
+            border-radius: 2px;
+            animation: soundWave 0.8s ease-in-out infinite;
+        }
+
+        .voice-bar:nth-child(2) { animation-delay: 0.1s; }
+        .voice-bar:nth-child(3) { animation-delay: 0.2s; }
+        .voice-bar:nth-child(4) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(5) { animation-delay: 0.4s; }
+        .voice-bar:nth-child(6) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(7) { animation-delay: 0.2s; }
+
+        /* ========== SLIDE 7: Use Cases ========== */
+        .slide-7 {
+            background: radial-gradient(ellipse at 30% 70%, #1a0a2e 0%, #0a0a1a 70%);
+        }
+
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .use-case {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .use-case:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .use-case-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .use-case-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .use-case-detail {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.4;
+        }
+
+        /* ========== SLIDE 8: Metrics / Impact ========== */
+        .slide-8 {
+            background: radial-gradient(ellipse at 60% 40%, #0a1628 0%, #0a0a1a 70%);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 28px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 32px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.03);
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .metric-value.green { color: #34d399; }
+        .metric-value.blue { color: #60a5fa; }
+        .metric-value.purple { color: #a78bfa; }
+        .metric-value.pink { color: #f472b6; }
+
+        .metric-label {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ========== SLIDE 9: Tech Stack ========== */
+        .slide-9 {
+            background: radial-gradient(ellipse at 40% 60%, #1a1a3e 0%, #0a0a1a 70%);
+        }
+
+        .tech-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 800px;
+        }
+
+        .tech-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .tech-badge span:first-child {
+            font-size: 22px;
+        }
+
+        /* ========== SLIDE 10: CTA ========== */
+        .slide-10 {
+            background: radial-gradient(ellipse at 50% 50%, #1a1a3e 0%, #0a0a1a 70%);
+        }
+
+        .cta-title {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4, #8b5cf6);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .cta-desc {
+            font-size: clamp(16px, 2vw, 22px);
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            max-width: 550px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .cta-btn.primary:hover {
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Slide animations for children */
+        .slide.active .anim-1 { animation: fadeIn 0.7s ease 0.2s both; }
+        .slide.active .anim-2 { animation: fadeIn 0.7s ease 0.4s both; }
+        .slide.active .anim-3 { animation: fadeIn 0.7s ease 0.6s both; }
+        .slide.active .anim-4 { animation: fadeIn 0.7s ease 0.8s both; }
+        .slide.active .anim-5 { animation: fadeIn 0.7s ease 1.0s both; }
+        .slide.active .anim-6 { animation: fadeIn 0.7s ease 1.2s both; }
+        .slide.active .anim-left { animation: fadeInLeft 0.7s ease 0.3s both; }
+        .slide.active .anim-right { animation: fadeInRight 0.7s ease 0.3s both; }
+        .slide.active .anim-scale { animation: fadeInScale 0.7s ease 0.3s both; }
+
+        /* Auto-play indicator */
+        .autoplay-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .autoplay-badge:hover {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        .autoplay-badge.paused {
+            background: rgba(244, 114, 182, 0.2);
+            border-color: rgba(244, 114, 182, 0.3);
+            color: #f9a8d4;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; bottom: 16px; }
+            .slide { padding: 24px; }
+            .pain-points, .features-grid, .use-cases, .metrics-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .workflow { flex-direction: column; align-items: center; }
+            .step-arrow { transform: rotate(90deg); }
+        }
+
+        @media (max-width: 480px) {
+            .pain-points, .features-grid, .use-cases, .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- SLIDE 1: Title -->
+        <div class="slide slide-1 active" data-slide="1">
+            <div class="title-badge anim-1">AI-POWERED SOLUTION</div>
+            <h1 class="title-main anim-2">HR VoiceBot</h1>
+            <p class="title-sub anim-3">Transforming Human Resources with Conversational AI. Your always-available, intelligent HR assistant that speaks every employee's language.</p>
+        </div>
+
+        <!-- SLIDE 2: Problem Statement -->
+        <div class="slide slide-2" data-slide="2">
+            <div class="section-label anim-1">THE CHALLENGE</div>
+            <h2 class="slide-heading anim-2">HR Teams Are Overwhelmed</h2>
+            <div class="pain-points">
+                <div class="pain-card anim-3">
+                    <div class="pain-icon">&#9200;</div>
+                    <div class="pain-stat">70%</div>
+                    <div class="pain-text">of HR time spent answering repetitive employee queries</div>
+                </div>
+                <div class="pain-card anim-4">
+                    <div class="pain-icon">&#128337;</div>
+                    <div class="pain-stat">48hrs</div>
+                    <div class="pain-text">average response time for routine HR requests</div>
+                </div>
+                <div class="pain-card anim-5">
+                    <div class="pain-stat">3.2x</div>
+                    <div class="pain-text">increase in employee complaints due to delayed responses</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Solution Intro -->
+        <div class="slide slide-3" data-slide="3">
+            <div class="bot-avatar anim-scale">&#129302;</div>
+            <h2 class="solution-title anim-2">Meet Your HR VoiceBot</h2>
+            <p class="solution-desc anim-3">An AI-powered voice assistant that handles employee HR queries 24/7 through natural conversation -- via phone call, web chat, or mobile app.</p>
+        </div>
+
+        <!-- SLIDE 4: Key Features -->
+        <div class="slide slide-4" data-slide="4">
+            <div class="section-label anim-1">CAPABILITIES</div>
+            <h2 class="slide-heading anim-2" style="margin-bottom: 36px;">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card anim-3" style="--accent: #6366f1;">
+                    <div class="feature-icon">&#127908;</div>
+                    <div class="feature-name">Voice-First Interface</div>
+                    <div class="feature-desc">Natural speech recognition and synthesis supporting 40+ languages and dialects</div>
+                </div>
+                <div class="feature-card anim-4" style="--accent: #06b6d4;">
+                    <div class="feature-icon">&#129504;</div>
+                    <div class="feature-name">Smart Understanding</div>
+                    <div class="feature-desc">NLP engine that understands context, intent, and even employee sentiment</div>
+                </div>
+                <div class="feature-card anim-5" style="--accent: #8b5cf6;">
+                    <div class="feature-icon">&#128274;</div>
+                    <div class="feature-name">Secure & Compliant</div>
+                    <div class="feature-desc">End-to-end encryption with GDPR, SOC 2, and enterprise compliance built in</div>
+                </div>
+                <div class="feature-card anim-6" style="--accent: #f472b6;">
+                    <div class="feature-icon">&#128260;</div>
+                    <div class="feature-name">HRIS Integration</div>
+                    <div class="feature-desc">Connects seamlessly with SAP SuccessFactors, Workday, Oracle HCM, and more</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: How It Works -->
+        <div class="slide slide-5" data-slide="5">
+            <div class="section-label anim-1">WORKFLOW</div>
+            <h2 class="slide-heading anim-2" style="margin-bottom: 40px;">How It Works</h2>
+            <div class="workflow">
+                <div class="workflow-step anim-3">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Employee Speaks</div>
+                    <div class="step-desc">Employee calls or asks a question via voice or text</div>
+                </div>
+                <div class="step-arrow anim-3">&#10132;</div>
+                <div class="workflow-step anim-4">
+                    <div class="step-number">2</div>
+                    <div class="step-title">AI Processes</div>
+                    <div class="step-desc">NLP engine interprets intent and retrieves relevant HR data</div>
+                </div>
+                <div class="step-arrow anim-4">&#10132;</div>
+                <div class="workflow-step anim-5">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Instant Response</div>
+                    <div class="step-desc">Bot responds with accurate, personalized information</div>
+                </div>
+                <div class="step-arrow anim-5">&#10132;</div>
+                <div class="workflow-step anim-6">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Escalate if Needed</div>
+                    <div class="step-desc">Complex cases seamlessly handed off to a human HR agent</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Demo Conversation -->
+        <div class="slide slide-6" data-slide="6">
+            <div class="section-label anim-1">LIVE DEMO</div>
+            <h2 class="slide-heading anim-2" style="margin-bottom: 28px; font-size: clamp(24px, 3.5vw, 40px);">Conversation in Action</h2>
+            <div class="chat-window anim-3">
+                <div class="chat-header">
+                    <div class="chat-avatar">&#129302;</div>
+                    <div>
+                        <div class="chat-name">HR VoiceBot</div>
+                        <div class="chat-status">Online - Listening</div>
+                    </div>
+                </div>
+                <div class="chat-body" id="chatBody">
+                    <div class="chat-msg bot" id="msg1">Hi! I'm your HR VoiceBot. How can I help you today?</div>
+                    <div class="chat-msg user" id="msg2">How many vacation days do I have left?</div>
+                    <div class="chat-msg bot" id="msg3">You have 12 vacation days remaining for 2026. You've used 8 days so far. Would you like to submit a leave request?</div>
+                    <div class="chat-msg user" id="msg4">Yes, I'd like to take next Friday off.</div>
+                    <div class="chat-msg bot" id="msg5">Done! I've submitted a leave request for Friday, Feb 6th. Your manager Sarah will be notified. Anything else?</div>
+                </div>
+                <div class="voice-indicator">
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Use Cases -->
+        <div class="slide slide-7" data-slide="7">
+            <div class="section-label anim-1">USE CASES</div>
+            <h2 class="slide-heading anim-2" style="margin-bottom: 36px;">What HR VoiceBot Handles</h2>
+            <div class="use-cases">
+                <div class="use-case anim-3">
+                    <div class="use-case-icon">&#128197;</div>
+                    <div class="use-case-title">Leave Management</div>
+                    <div class="use-case-detail">Check balances, submit requests, track approvals</div>
+                </div>
+                <div class="use-case anim-4">
+                    <div class="use-case-icon">&#128176;</div>
+                    <div class="use-case-title">Payroll Queries</div>
+                    <div class="use-case-detail">Pay slips, tax info, deductions, reimbursements</div>
+                </div>
+                <div class="use-case anim-5">
+                    <div class="use-case-icon">&#128218;</div>
+                    <div class="use-case-title">Policy Lookup</div>
+                    <div class="use-case-detail">Company policies, benefits, compliance guidelines</div>
+                </div>
+                <div class="use-case anim-3">
+                    <div class="use-case-icon">&#128101;</div>
+                    <div class="use-case-title">Onboarding</div>
+                    <div class="use-case-detail">New hire guidance, document collection, orientation</div>
+                </div>
+                <div class="use-case anim-4">
+                    <div class="use-case-icon">&#127941;</div>
+                    <div class="use-case-title">Performance</div>
+                    <div class="use-case-detail">Goal tracking, review scheduling, feedback</div>
+                </div>
+                <div class="use-case anim-5">
+                    <div class="use-case-icon">&#128640;</div>
+                    <div class="use-case-title">Learning & Dev</div>
+                    <div class="use-case-detail">Course enrollment, certifications, training plans</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Impact Metrics -->
+        <div class="slide slide-8" data-slide="8">
+            <div class="section-label anim-1">IMPACT</div>
+            <h2 class="slide-heading anim-2" style="margin-bottom: 40px;">Measurable Results</h2>
+            <div class="metrics-grid">
+                <div class="metric-card anim-3">
+                    <div class="metric-value green">80%</div>
+                    <div class="metric-label">Reduction in HR query response time</div>
+                </div>
+                <div class="metric-card anim-4">
+                    <div class="metric-value blue">65%</div>
+                    <div class="metric-label">Decrease in repetitive HR tickets</div>
+                </div>
+                <div class="metric-card anim-5">
+                    <div class="metric-value purple">24/7</div>
+                    <div class="metric-label">Always-on employee support availability</div>
+                </div>
+                <div class="metric-card anim-6">
+                    <div class="metric-value pink">4.8/5</div>
+                    <div class="metric-label">Employee satisfaction rating</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Technology Stack -->
+        <div class="slide slide-9" data-slide="9">
+            <div class="section-label anim-1">TECHNOLOGY</div>
+            <h2 class="slide-heading anim-2" style="margin-bottom: 40px;">Built With Best-in-Class Tech</h2>
+            <div class="tech-row anim-3" style="margin-bottom: 16px;">
+                <div class="tech-badge"><span>&#9729;&#65039;</span> Azure Cognitive Services</div>
+                <div class="tech-badge"><span>&#129302;</span> OpenAI GPT-4</div>
+                <div class="tech-badge"><span>&#128264;</span> Azure Speech Services</div>
+            </div>
+            <div class="tech-row anim-4" style="margin-bottom: 16px;">
+                <div class="tech-badge"><span>&#128736;</span> SAP SuccessFactors API</div>
+                <div class="tech-badge"><span>&#128202;</span> Power BI Analytics</div>
+                <div class="tech-badge"><span>&#9889;</span> Azure Functions</div>
+            </div>
+            <div class="tech-row anim-5">
+                <div class="tech-badge"><span>&#128272;</span> Azure AD SSO</div>
+                <div class="tech-badge"><span>&#128172;</span> Microsoft Teams Integration</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Call to Action -->
+        <div class="slide slide-10" data-slide="10">
+            <div class="bot-avatar anim-scale" style="margin-bottom: 28px; width: 100px; height: 100px; font-size: 44px;">&#129302;</div>
+            <h2 class="cta-title anim-2">Ready to Transform Your HR?</h2>
+            <p class="cta-desc anim-3">Empower your workforce with an AI assistant that never sleeps, never forgets, and keeps getting smarter.</p>
+            <div class="cta-buttons anim-4">
+                <button class="cta-btn primary">Schedule a Demo</button>
+                <button class="cta-btn secondary">Download Brochure</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="autoplay-badge" id="autoplayBadge" onclick="toggleAutoplay()">AUTO-PLAY ON</div>
+    <div class="controls">
+        <button onclick="prevSlide()" title="Previous">&#9664;</button>
+        <span class="slide-counter" id="slideCounter">1 / 10</span>
+        <button onclick="nextSlide()" title="Next">&#9654;</button>
+    </div>
+
+    <script>
+        const totalSlides = 10;
+        let currentSlide = 1;
+        let autoplay = true;
+        let autoplayTimer = null;
+        const AUTOPLAY_INTERVAL = 6000;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const target = document.querySelector(`.slide[data-slide="${n}"]`);
+            if (target) {
+                target.classList.add('active');
+                currentSlide = n;
+                document.getElementById('slideCounter').textContent = `${n} / ${totalSlides}`;
+                document.getElementById('progressBar').style.width = `${(n / totalSlides) * 100}%`;
+
+                // Trigger chat demo on slide 6
+                if (n === 6) startChatDemo();
+            }
+        }
+
+        function nextSlide() {
+            const next = currentSlide >= totalSlides ? 1 : currentSlide + 1;
+            showSlide(next);
+            resetAutoplay();
+        }
+
+        function prevSlide() {
+            const prev = currentSlide <= 1 ? totalSlides : currentSlide - 1;
+            showSlide(prev);
+            resetAutoplay();
+        }
+
+        function toggleAutoplay() {
+            autoplay = !autoplay;
+            const badge = document.getElementById('autoplayBadge');
+            badge.textContent = autoplay ? 'AUTO-PLAY ON' : 'AUTO-PLAY OFF';
+            badge.classList.toggle('paused', !autoplay);
+            if (autoplay) startAutoplay();
+            else stopAutoplay();
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            if (autoplay) {
+                autoplayTimer = setInterval(nextSlide, AUTOPLAY_INTERVAL);
+            }
+        }
+
+        function stopAutoplay() {
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        }
+
+        function resetAutoplay() {
+            if (autoplay) startAutoplay();
+        }
+
+        // Chat demo animation
+        function startChatDemo() {
+            const msgs = ['msg1', 'msg2', 'msg3', 'msg4', 'msg5'];
+            msgs.forEach(id => document.getElementById(id).classList.remove('visible'));
+            msgs.forEach((id, i) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible');
+                }, 600 + i * 1200);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+            if (e.key === 'p') toggleAutoplay();
+        });
+
+        // Touch support
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+        document.addEventListener('touchend', e => {
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        });
+
+        // Initialize
+        showSlide(1);
+        startAutoplay();
+    </script>
+</body>
+</html>
