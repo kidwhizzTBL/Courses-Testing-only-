@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nano Banana Pro Prompt Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-layout">
+
+    <!-- ═══ Sidebar Navigation ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">NB</span>
+        <span class="sidebar__title">Nano Banana Pro</span>
+      </div>
+      <nav class="sidebar__nav">
+        <button class="sidebar__link sidebar__link--active" data-panel="director">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Director</span>
+        </button>
+        <button class="sidebar__link" data-panel="elements">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Elements</span>
+        </button>
+        <button class="sidebar__link" data-panel="storyboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Storyboard</span>
+        </button>
+        <button class="sidebar__link" data-panel="social">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>Social / E-com</span>
+        </button>
+        <button class="sidebar__link" data-panel="optimizer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Optimizer</span>
+        </button>
+        <button class="sidebar__link" data-panel="library">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="sidebar__link" data-panel="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__status" id="apiStatus">
+          <span class="status-dot status-dot--disconnected"></span>
+          <span>API Disconnected</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ Main Content Area ═══ -->
+    <main class="main-content">
+
+      <!-- ─── Top Bar ─── -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <h1 class="topbar__title" id="panelTitle">Director's Control Room</h1>
+        </div>
+        <div class="topbar__right">
+          <div class="topbar__controls">
+            <select id="aspectRatioSelect" class="control-select" title="Aspect Ratio">
+              <option value="16:9">16:9 Widescreen</option>
+              <option value="9:16">9:16 Vertical</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="4:3">4:3 Standard</option>
+              <option value="3:2">3:2 Classic</option>
+              <option value="21:9">21:9 Ultra-Wide</option>
+              <option value="4:5">4:5 Portrait</option>
+            </select>
+            <div class="resolution-toggle" id="resolutionToggle">
+              <button class="res-btn" data-res="1k">1K</button>
+              <button class="res-btn res-btn--active" data-res="2k">2K</button>
+              <button class="res-btn" data-res="4k">4K</button>
+            </div>
+            <select id="modelSelect" class="control-select" title="Model">
+              <option value="gemini-3-pro-image-preview">Nano Banana Pro (3 Pro)</option>
+              <option value="gemini-2.5-flash">Nano Banana (2.5 Flash)</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══ PANEL: Director's Control Room ═══ -->
+      <div class="panel panel--active" id="panel-director">
+        <div class="director-layout">
+
+          <!-- Left: Configuration Panels -->
+          <div class="director__config">
+
+            <!-- Subject Panel -->
+            <section class="config-section" id="subjectSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Subject
+              </h3>
+              <div class="config-section__body">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Type</label>
+                    <select id="subjectType" class="form-input">
+                      <option value="person">Person</option>
+                      <option value="object">Object</option>
+                      <option value="animal">Animal</option>
+                      <option value="vehicle">Vehicle</option>
+                      <option value="architecture">Architecture</option>
+                      <option value="landscape">Landscape</option>
+                      <option value="product">Product</option>
+                      <option value="abstract">Abstract</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Age</label>
+                    <input type="text" id="subjectAge" class="form-input" placeholder="e.g. 30s, young adult">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Gender</label>
+                    <input type="text" id="subjectGender" class="form-input" placeholder="e.g. male, female, non-binary">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Ethnicity</label>
+                    <input type="text" id="subjectEthnicity" class="form-input" placeholder="e.g. East Asian, Caucasian">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Description</label>
+                  <textarea id="subjectDescription" class="form-input form-textarea" placeholder="Detailed subject description..." rows="2"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Build</label>
+                    <input type="text" id="subjectBuild" class="form-input" placeholder="e.g. athletic, slim">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Hair</label>
+                    <input type="text" id="subjectHair" class="form-input" placeholder="e.g. dark curly, blonde bob">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Expression</label>
+                    <input type="text" id="subjectExpression" class="form-input" placeholder="e.g. confident smile, pensive">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Pose</label>
+                    <select id="subjectPose" class="form-input">
+                      <option value="">Select pose...</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Clothing</label>
+                  <input type="text" id="subjectClothing" class="form-input" placeholder="e.g. tailored navy suit, casual denim jacket">
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Accessories</label>
+                  <input type="text" id="subjectAccessories" class="form-input" placeholder="e.g. vintage watch, leather messenger bag">
+                </div>
+              </div>
+            </section>
+
+            <!-- Camera & Lens Panel -->
+            <section class="config-section" id="cameraSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Camera & Lens
+              </h3>
+              <div class="config-section__body">
+                <div class="form-field">
+                  <label class="form-label">Camera Body</label>
+                  <select id="cameraBody" class="form-input">
+                    <option value="">Select camera...</option>
+                  </select>
+                  <span class="form-hint" id="cameraHint"></span>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Lens Type</label>
+                    <select id="lensType" class="form-input">
+                      <option value="">Select lens...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Focal Length</label>
+                    <input type="text" id="focalLength" class="form-input" placeholder="e.g. 85mm, 35mm">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Aperture (f-stop)</label>
+                  <select id="aperture" class="form-input">
+                    <option value="">Select aperture...</option>
+                  </select>
+                  <span class="form-hint" id="apertureHint"></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Shot Geometry Panel -->
+            <section class="config-section" id="compositionSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                Shot Geometry & Composition
+              </h3>
+              <div class="config-section__body">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Framing</label>
+                    <select id="shotFraming" class="form-input">
+                      <option value="">Select framing...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Camera Angle</label>
+                    <select id="cameraAngle" class="form-input">
+                      <option value="">Select angle...</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Composition Rule</label>
+                    <select id="compositionRule" class="form-input">
+                      <option value="">Select rule...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Subject Position</label>
+                    <select id="subjectPosition" class="form-input">
+                      <option value="centered">Centered</option>
+                      <option value="far-left">Far Left</option>
+                      <option value="left-third">Left Third</option>
+                      <option value="right-third">Right Third</option>
+                      <option value="far-right">Far Right</option>
+                      <option value="foreground">Foreground</option>
+                      <option value="background">Background</option>
+                      <option value="off-center-left">Off-Center Left</option>
+                      <option value="off-center-right">Off-Center Right</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Lighting Panel -->
+            <section class="config-section" id="lightingSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                Lighting
+              </h3>
+              <div class="config-section__body">
+                <div class="form-field">
+                  <label class="form-label">Lighting Style</label>
+                  <select id="lightingStyle" class="form-input">
+                    <option value="">Select style...</option>
+                  </select>
+                  <span class="form-hint" id="lightingHint"></span>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Primary Source</label>
+                    <select id="lightSource" class="form-input">
+                      <option value="">Select source...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Intensity</label>
+                    <select id="lightIntensity" class="form-input">
+                      <option value="very-low">Very Low</option>
+                      <option value="low">Low</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="high">High</option>
+                      <option value="very-high">Very High</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Environment Panel -->
+            <section class="config-section" id="environmentSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                Environment
+              </h3>
+              <div class="config-section__body">
+                <div class="form-field">
+                  <label class="form-label">Location</label>
+                  <input type="text" id="envLocation" class="form-input" placeholder="e.g. neon-lit Tokyo alley, minimalist studio">
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Location Type</label>
+                    <select id="envLocationType" class="form-input">
+                      <option value="exterior">Exterior</option>
+                      <option value="interior">Interior</option>
+                      <option value="abstract">Abstract</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Time of Day</label>
+                    <select id="envTimeOfDay" class="form-input">
+                      <option value="">Select time...</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Weather</label>
+                    <select id="envWeather" class="form-input">
+                      <option value="">Select weather...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Atmosphere</label>
+                    <input type="text" id="envAtmosphere" class="form-input" placeholder="e.g. mystical, serene, tense">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Materials Panel -->
+            <section class="config-section" id="materialsSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                Materials & Textures
+              </h3>
+              <div class="config-section__body">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Category</label>
+                    <select id="materialCategory" class="form-input">
+                      <option value="">Select category...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Material</label>
+                    <select id="materialPrimary" class="form-input">
+                      <option value="">Select material...</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Texture</label>
+                    <input type="text" id="materialTexture" class="form-input" placeholder="e.g. rough, smooth, brushed">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Finish</label>
+                    <select id="materialFinish" class="form-input">
+                      <option value="">Select finish...</option>
+                      <option value="matte">Matte</option>
+                      <option value="glossy">Glossy</option>
+                      <option value="satin">Satin</option>
+                      <option value="textured">Textured</option>
+                      <option value="polished">Polished</option>
+                      <option value="brushed">Brushed</option>
+                      <option value="frosted">Frosted</option>
+                      <option value="weathered">Weathered</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Style & Effects Panel -->
+            <section class="config-section" id="styleSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+                Style & Effects
+              </h3>
+              <div class="config-section__body">
+                <div class="form-field">
+                  <label class="form-label">Aesthetic</label>
+                  <input type="text" id="styleAesthetic" class="form-input" placeholder="e.g. cinematic, editorial fashion, documentary">
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Tone / Mood</label>
+                    <select id="styleTone" class="form-input">
+                      <option value="">Select tone...</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Era</label>
+                    <input type="text" id="styleEra" class="form-input" placeholder="e.g. 1970s, futuristic, medieval">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Stackable Effects</label>
+                  <div class="effects-grid" id="effectsGrid">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Custom Instructions -->
+            <section class="config-section" id="customSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Custom Instructions
+              </h3>
+              <div class="config-section__body">
+                <div class="form-field">
+                  <textarea id="customInstructions" class="form-input form-textarea" placeholder="Additional natural language instructions for the model..." rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Text Overlay</label>
+                  <div class="form-row">
+                    <input type="text" id="textOverlayContent" class="form-input" placeholder='Text to render (e.g. "SALE 50% OFF")'>
+                    <select id="textOverlayPlacement" class="form-input" style="max-width: 160px;">
+                      <option value="">No overlay</option>
+                      <option value="top-center">Top Center</option>
+                      <option value="centered">Centered</option>
+                      <option value="bottom-center">Bottom Center</option>
+                      <option value="top-left">Top Left</option>
+                      <option value="bottom-right">Bottom Right</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Reference Images -->
+            <section class="config-section" id="referencesSection">
+              <h3 class="config-section__title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Reference Images
+              </h3>
+              <div class="config-section__body">
+                <div class="reference-upload" id="referenceUpload">
+                  <div class="upload-zone" id="uploadZone">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <p>Drop images here or click to upload</p>
+                    <span class="upload-hint">Up to 14 reference images (6 high-fidelity)</span>
+                    <input type="file" id="imageInput" accept="image/*" multiple hidden>
+                  </div>
+                  <div class="reference-list" id="referenceList">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right: Live Preview & Output -->
+          <div class="director__output">
+            <div class="output-tabs">
+              <button class="output-tab output-tab--active" data-output="text">Text Prompt</button>
+              <button class="output-tab" data-output="json">JSON Blueprint</button>
+              <button class="output-tab" data-output="api">API Payload</button>
+            </div>
+
+            <!-- Text Prompt Output -->
+            <div class="output-view output-view--active" id="output-text">
+              <div class="output-view__header">
+                <h3>Live Prompt Preview</h3>
+                <div class="output-actions">
+                  <button class="btn-icon" id="copyTextBtn" title="Copy to clipboard">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  </button>
+                  <button class="btn-icon" id="refineBtn" title="Refine with AI">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="output-content" id="textPromptOutput">
+                <p class="output-placeholder">Configure your scene to see the live prompt...</p>
+              </div>
+            </div>
+
+            <!-- JSON Blueprint Output -->
+            <div class="output-view" id="output-json">
+              <div class="output-view__header">
+                <h3>JSON Scene Blueprint</h3>
+                <div class="output-actions">
+                  <button class="btn-icon" id="copyJsonBtn" title="Copy JSON">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  </button>
+                </div>
+              </div>
+              <pre class="output-content output-code" id="jsonBlueprintOutput">Configure your scene to see the JSON blueprint...</pre>
+            </div>
+
+            <!-- API Payload Output -->
+            <div class="output-view" id="output-api">
+              <div class="output-view__header">
+                <h3>Gemini API Payload</h3>
+                <div class="output-actions">
+                  <button class="btn-icon" id="copyApiBtn" title="Copy API payload">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  </button>
+                </div>
+              </div>
+              <pre class="output-content output-code" id="apiPayloadOutput">Configure your scene to see the API payload...</pre>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="output-actions-bar">
+              <button class="btn btn--primary btn--lg" id="generateBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Generate Image
+              </button>
+              <button class="btn btn--secondary" id="generateSceneBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Generate Scene (4 Angles)
+              </button>
+              <button class="btn btn--outline" id="savePromptBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save to Library
+              </button>
+              <button class="btn btn--outline" id="resetBtn">Reset</button>
+            </div>
+
+            <!-- Generation Result Area -->
+            <div class="generation-result" id="generationResult" style="display: none;">
+              <div class="result-header">
+                <h3>Generation Result</h3>
+                <button class="btn-icon" id="closeResultBtn" title="Close">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="result-images" id="resultImages">
+                <!-- Generated images appear here -->
+              </div>
+              <div class="result-thoughts" id="resultThoughts" style="display: none;">
+                <h4>Model Reasoning</h4>
+                <pre id="thoughtsContent"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL: Elements ═══ -->
+      <div class="panel" id="panel-elements">
+        <div class="elements-layout">
+          <div class="elements-header">
+            <h2>Character & Object Elements</h2>
+            <p>Create and manage persistent visual elements for cross-scene consistency.</p>
+            <button class="btn btn--primary" id="createElementBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Element
+            </button>
+          </div>
+          <div class="elements-grid" id="elementsGrid">
+            <div class="elements-empty" id="elementsEmpty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <p>No elements yet. Create your first character or object element.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Element Editor Modal -->
+        <div class="modal" id="elementModal" style="display: none;">
+          <div class="modal__backdrop"></div>
+          <div class="modal__content modal__content--lg">
+            <div class="modal__header">
+              <h3 id="elementModalTitle">New Element</h3>
+              <button class="btn-icon modal__close" id="closeElementModal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="modal__body">
+              <div class="form-field">
+                <label class="form-label">Name</label>
+                <input type="text" id="elName" class="form-input" placeholder="Character or object name">
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="form-label">Type</label>
+                  <select id="elType" class="form-input">
+                    <option value="character">Character</option>
+                    <option value="object">Object</option>
+                    <option value="vehicle">Vehicle</option>
+                    <option value="environment">Environment</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Influence</label>
+                  <input type="range" id="elInfluence" class="form-range" min="0.1" max="1.0" step="0.05" value="0.85">
+                  <span class="range-value" id="elInfluenceValue">0.85</span>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Description</label>
+                <textarea id="elDescription" class="form-input form-textarea" rows="2" placeholder="Describe this element..."></textarea>
+              </div>
+              <fieldset class="form-fieldset">
+                <legend>Identity Markers (Characters)</legend>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Age</label>
+                    <input type="text" id="elAge" class="form-input" placeholder="e.g. 30s">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Gender</label>
+                    <input type="text" id="elGender" class="form-input" placeholder="e.g. female">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Build</label>
+                    <input type="text" id="elBuild" class="form-input" placeholder="e.g. athletic">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Skin Tone</label>
+                    <input type="text" id="elSkinTone" class="form-input" placeholder="e.g. olive">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Hair</label>
+                    <input type="text" id="elHair" class="form-input" placeholder="e.g. dark wavy shoulder-length">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Eye Color</label>
+                    <input type="text" id="elEyeColor" class="form-input" placeholder="e.g. brown">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Distinguishing Features</label>
+                  <input type="text" id="elFeatures" class="form-input" placeholder="e.g. small scar on left eyebrow, dimples">
+                </div>
+              </fieldset>
+              <fieldset class="form-fieldset">
+                <legend>Default Appearance</legend>
+                <div class="form-field">
+                  <label class="form-label">Clothing</label>
+                  <input type="text" id="elClothing" class="form-input" placeholder="Default outfit">
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Expression</label>
+                    <input type="text" id="elExpression" class="form-input" placeholder="Default expression">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Pose</label>
+                    <input type="text" id="elPose" class="form-input" placeholder="Default pose">
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="form-fieldset">
+                <legend>Lock Attributes</legend>
+                <div class="checkbox-group" id="lockAttributes">
+                  <label class="checkbox-label"><input type="checkbox" value="facialStructure" checked> Facial Structure</label>
+                  <label class="checkbox-label"><input type="checkbox" value="proportions" checked> Body Proportions</label>
+                  <label class="checkbox-label"><input type="checkbox" value="distinguishingFeatures" checked> Distinguishing Features</label>
+                  <label class="checkbox-label"><input type="checkbox" value="skinTone"> Skin Tone</label>
+                  <label class="checkbox-label"><input type="checkbox" value="hairStyle"> Hair Style</label>
+                  <label class="checkbox-label"><input type="checkbox" value="eyeColor"> Eye Color</label>
+                </div>
+              </fieldset>
+              <div class="form-field">
+                <label class="form-label">Tags</label>
+                <input type="text" id="elTags" class="form-input" placeholder="Comma-separated tags">
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="btn btn--outline" id="cancelElementBtn">Cancel</button>
+              <button class="btn btn--primary" id="saveElementBtn">Save Element</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL: Storyboard ═══ -->
+      <div class="panel" id="panel-storyboard">
+        <div class="storyboard-layout">
+          <div class="storyboard-header">
+            <h2>Multi-Angle Storyboard</h2>
+            <p>Generate consistent multi-angle shots and sequential scene progressions.</p>
+          </div>
+          <div class="storyboard-controls">
+            <div class="form-row">
+              <button class="btn btn--primary" id="genStoryboardBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Generate 4 Angles
+              </button>
+              <button class="btn btn--secondary" id="genSequenceBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                Generate Sequence (4 Shots)
+              </button>
+            </div>
+            <div class="sequence-inputs" id="sequenceInputs">
+              <h4>Action Progression</h4>
+              <div class="form-field">
+                <label class="form-label">Shot 1</label>
+                <input type="text" class="form-input sequence-step" placeholder="e.g. Character reaches for the door handle">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Shot 2</label>
+                <input type="text" class="form-input sequence-step" placeholder="e.g. Character opens the door slowly">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Shot 3</label>
+                <input type="text" class="form-input sequence-step" placeholder="e.g. Character steps through into a bright room">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Shot 4</label>
+                <input type="text" class="form-input sequence-step" placeholder="e.g. Character looks around the new environment">
+              </div>
+            </div>
+          </div>
+          <div class="storyboard-grid" id="storyboardGrid">
+            <div class="storyboard-empty">
+              <p>Configure a scene in the Director panel, then generate storyboard angles or sequences here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL: Social / E-commerce ═══ -->
+      <div class="panel" id="panel-social">
+        <div class="social-layout">
+          <div class="social-header">
+            <h2>Social Media & E-Commerce</h2>
+            <p>Optimize prompts for specific platforms and product photography workflows.</p>
+          </div>
+          <div class="social-content">
+            <!-- Platform Presets -->
+            <section class="config-section">
+              <h3 class="config-section__title">Platform Presets</h3>
+              <div class="config-section__body">
+                <div class="platform-grid" id="platformGrid">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </section>
+
+            <!-- E-commerce Presets -->
+            <section class="config-section">
+              <h3 class="config-section__title">Product Photography</h3>
+              <div class="config-section__body">
+                <div class="ecommerce-grid" id="ecommerceGrid">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </section>
+
+            <!-- Tone Presets -->
+            <section class="config-section">
+              <h3 class="config-section__title">Tone & Audience</h3>
+              <div class="config-section__body">
+                <div class="tone-grid" id="toneGrid">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </section>
+
+            <!-- Product Carousel -->
+            <section class="config-section">
+              <h3 class="config-section__title">Product Consistency Carousel</h3>
+              <div class="config-section__body">
+                <p class="form-hint">Generate the same product in multiple environments for e-commerce listings.</p>
+                <button class="btn btn--primary" id="genCarouselBtn">Generate Product Carousel</button>
+                <div class="carousel-results" id="carouselResults"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL: Prompt Optimizer ═══ -->
+      <div class="panel" id="panel-optimizer">
+        <div class="optimizer-layout">
+          <div class="optimizer-header">
+            <h2>Prompt Optimizer</h2>
+            <p>Refine rough ideas into professional-grade prompts using AI assistance.</p>
+          </div>
+          <div class="optimizer-content">
+            <div class="form-field">
+              <label class="form-label">Raw Prompt / Idea</label>
+              <textarea id="rawPromptInput" class="form-input form-textarea" rows="4" placeholder='Enter a rough prompt idea, e.g. "a photo of a cat in space"'></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label">Assistant Model</label>
+                <select id="optimizerModel" class="form-input">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Context</label>
+                <select id="optimizerContext" class="form-input">
+                  <option value="general">General Image Generation</option>
+                  <option value="portrait">Portrait Photography</option>
+                  <option value="product">Product Photography</option>
+                  <option value="cinematic">Cinematic Scene</option>
+                  <option value="editorial">Editorial/Fashion</option>
+                  <option value="abstract">Abstract Art</option>
+                  <option value="architectural">Architectural</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn--primary" id="optimizeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Optimize Prompt
+            </button>
+            <div class="optimizer-result" id="optimizerResult" style="display: none;">
+              <div class="optimizer-output">
+                <h4>Optimized Prompt</h4>
+                <div class="output-content" id="optimizedPromptOutput"></div>
+              </div>
+              <div class="optimizer-suggestions" id="optimizerSuggestions" style="display: none;">
+                <h4>Suggestions</h4>
+                <ul id="suggestionsList"></ul>
+              </div>
+              <div class="optimizer-actions">
+                <button class="btn btn--primary" id="useOptimizedBtn">Use as Scene Description</button>
+                <button class="btn btn--outline" id="copyOptimizedBtn">Copy to Clipboard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL: Library ═══ -->
+      <div class="panel" id="panel-library">
+        <div class="library-layout">
+          <div class="library-header">
+            <h2>Prompt Library</h2>
+            <div class="library-toolbar">
+              <input type="text" id="librarySearch" class="form-input" placeholder="Search prompts...">
+              <select id="librarySort" class="form-input" style="max-width: 180px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name A-Z</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+              <select id="libraryCollection" class="form-input" style="max-width: 180px;">
+                <option value="">All Collections</option>
+              </select>
+              <button class="btn btn--outline" id="exportLibraryBtn">Export</button>
+              <label class="btn btn--outline">
+                Import
+                <input type="file" id="importLibraryInput" accept=".json" hidden>
+              </label>
+            </div>
+          </div>
+          <div class="library-stats" id="libraryStats"></div>
+          <div class="library-grid" id="libraryGrid">
+            <div class="library-empty" id="libraryEmpty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              <p>Your library is empty. Save prompts from the Director panel.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Panel (within Library) -->
+        <div class="library-history">
+          <h3>Generation History</h3>
+          <div class="history-list" id="historyList">
+            <p class="history-empty">No generation history yet.</p>
+          </div>
+          <button class="btn btn--outline btn--sm" id="clearHistoryBtn">Clear History</button>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL: Settings ═══ -->
+      <div class="panel" id="panel-settings">
+        <div class="settings-layout">
+          <div class="settings-header">
+            <h2>Settings</h2>
+          </div>
+          <div class="settings-content">
+            <section class="config-section">
+              <h3 class="config-section__title">API Configuration</h3>
+              <div class="config-section__body">
+                <div class="form-field">
+                  <label class="form-label">Google AI Studio API Key</label>
+                  <div class="form-row">
+                    <input type="password" id="apiKeyInput" class="form-input" placeholder="Enter your API key...">
+                    <button class="btn btn--primary" id="saveApiKeyBtn">Connect</button>
+                    <button class="btn btn--outline" id="validateApiKeyBtn">Validate</button>
+                  </div>
+                  <span class="form-hint">Get your key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Billing must be enabled for Pro model.</span>
+                </div>
+                <div class="api-status-detail" id="apiStatusDetail">
+                  <span class="status-dot status-dot--disconnected"></span>
+                  <span>Not connected</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="config-section">
+              <h3 class="config-section__title">Default Settings</h3>
+              <div class="config-section__body">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Default Model</label>
+                    <select id="defaultModel" class="form-input">
+                      <option value="gemini-3-pro-image-preview">Nano Banana Pro (3 Pro)</option>
+                      <option value="gemini-2.5-flash">Nano Banana (2.5 Flash)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Default Quality</label>
+                    <select id="defaultQuality" class="form-input">
+                      <option value="draft">Draft</option>
+                      <option value="standard">Standard</option>
+                      <option value="production" selected>Production</option>
+                      <option value="cinematic">Cinematic</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Include Thinking (Deep Reasoning)</label>
+                  <label class="toggle-label">
+                    <input type="checkbox" id="includeThinking" checked>
+                    <span>Enable model reasoning pass for better composition</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="config-section">
+              <h3 class="config-section__title">Data Management</h3>
+              <div class="config-section__body">
+                <div class="form-row">
+                  <button class="btn btn--outline" id="exportAllBtn">Export All Data</button>
+                  <label class="btn btn--outline">
+                    Import Data
+                    <input type="file" id="importAllInput" accept=".json" hidden>
+                  </label>
+                  <button class="btn btn--outline btn--danger" id="clearAllBtn">Clear All Data</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="config-section">
+              <h3 class="config-section__title">About</h3>
+              <div class="config-section__body">
+                <p><strong>Nano Banana Pro Prompt Builder</strong> v2.0</p>
+                <p>Professional structured prompt builder for Gemini 3 Pro Image generation.</p>
+                <p>Built with the visual-syntax approach: treating AI as a creative director and cinematographer.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="loading-spinner"></div>
+    <p id="loadingMessage">Generating...</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/prompt-engine.js"></script>
+  <script src="js/elements.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
